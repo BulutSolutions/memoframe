@@ -1,12 +1,14 @@
 # MemoFrame · Türkçe rehber
 
-[English](../README.md) · [28 saniyelik tanıtım](memoframe.mp4) · [Örnek deste](../examples/turkish.txt)
+[English](../README.md) · [28 saniyelik tanıtım](memoframe.mp4) · [Örnek deste](../examples/sample.txt)
 
-MemoFrame, Waveshare ESP32-S3-Touch-AMOLED-2.16 üzerinde çalışan ücretsiz bir kart ve not uygulamasıdır. Hesap, aktivasyon, abonelik veya başka bir başlatıcı gerektirmez. Tüm çalışma modları ilk açılıştan itibaren kullanılabilir.
+MemoFrame, Waveshare ESP32-S3-Touch-AMOLED-2.16 ekranını masaüstü not panosuna dönüştürür. Gün içinde görmek istediğiniz hatırlatmaları, formülleri ve kısa bilgileri telefonunuzun veya bilgisayarınızın tarayıcısından ekleyin. Ekran kartları çevrim dışı gösterir. Tüm özellikler ücretsizdir ve hesap gerekmez.
 
-İngilizce bir kelimeyi üstte, Türkçe karşılığını altta gösterebilirsiniz. Alt satırı boş bıraktığınızda tek bir not tüm ekranı kullanır.
-
-![Emülatörde örnek kelime kartı](images/question.png)
+<p align="center">
+  <img src="images/reminder.png" width="31%" alt="Tam ekran mola hatırlatması">
+  <img src="images/formula.png" width="31%" alt="Ohm yasası ve formülü">
+  <img src="images/question.png" width="31%" alt="Dokununca cevabı açılan soru">
+</p>
 
 ## USB ile kurulum
 
@@ -28,29 +30,22 @@ Aşağıdaki komutta `PORT` yerine kartın bağlantı noktasını yazın.
 pio run -e memoframe -t upload --upload-port PORT
 ```
 
-## İlk kullanım
+## İlk kartınızı ekleyin
 
-1. Açılış ekranına dokunun. İlk deste, hareketleri öğreten 10 karttan oluşur.
-2. Sola veya sağa kaydırarak kart değiştirin. Yukarı kaydırarak deste değiştirin. Ayarlar için aşağı kaydırın veya dişliye dokunun.
-3. **Settings → Web Manager** ekranındaki anahtarı açın. Kayıtlı bir ağa bağlanılamazsa cihaz geçici bir erişim noktası oluşturur.
-4. Telefonda QR kodu okutun veya ekrandaki ağ adı ve parolayla bağlanın. Telefon internet bağlantısı bulamadığını söylerse bu ağda kalın. Ekranda gösterilen yerel adresi tarayıcıda açın.
-5. Tarayıcıdan kart ve deste ekleyin, çok sayıda kartı tek seferde içe aktarın veya kitaplığın JSON yedeğini alın. Tarayıcı cihazın saatini ve desteklenen saat dilimini de ayarlar.
+1. Açılış ekranına dokunun. Aşağı kaydırıp **Web Manager** seçeneğini açın.
+2. Telefondan Wi-Fi QR kodunu okutun. İnternet bağlantısı uyarısı çıkarsa bu ağda kalın ve **http://192.168.4.1/** adresini açın.
+3. **Add** bölümünde notunuzu yazın. Tek satırlık bir hatırlatma için alt alanı boş bırakın. Bir formül veya cevap göstermek için ikinci alanı doldurun. **Save & Preview on Device** ile kaydedin.
 
-Sıralı ve karışık gösterim, dokunarak yanıt açma, yıldızlı kartlar ve zorluğa göre ağırlıklı tekrar desteklenir. Kart süresini ve geçişi, yazı renklerini, parlaklığı, gece karartmasını, uyku zamanını ve durum göstergelerini ayarlayabilirsiniz. Kartlar normal kullanımda çevrim dışı çalışır.
+Toplu eklemek için [örnek listeyi](../examples/sample.txt) **Import** alanına yapıştırın ve **Import Lines to Deck** düğmesine basın. Her satır ayrı bir karttır. İki bölümü ` - ` ile ayırın.
 
-## İlk desteniz
+![Hatırlatmalar, formüller ve kısa bilgiler](images/cards.png)
 
-**Cards → Manage Decks** menüsünde bir deste oluşturun. **Import** sekmesinde bu desteyi seçin. Aşağıdaki satırları yapıştırıp **Import Lines to Deck** düğmesine basın.
+## Ekranı kullanın
 
-```text
-Good morning - Günaydın
-How are you? - Nasılsın?
-Thank you - Teşekkür ederim
-```
-
-**Settings → Study Behavior → Reveal** altında **Tap to Reveal Bottom** seçeneğini açın. Web Manager'ı kapatın. Cevabı görmek için karta dokunun. Yeni kelime eklemek için **Add → Save & Preview on Device** düğmesini kullanın.
-
-![Web Manager ile örnek deste](images/cards.png)
+- Sola veya sağa kaydırarak kartı, yukarı kaydırarak desteyi değiştirin. Ayarlar için aşağı kaydırın. Saati görmek için ekrana uzun basın.
+- Hatırlatmalar kartlar döndükçe ekrana gelir. Belirli bir saatte alarm vermez.
+- Bilginizi sınamak için **Settings → Study Behavior → Reveal → Tap to Reveal Bottom** seçeneğini açın. [Cevabı görmek](images/answer.png) için karta dokunun.
+- Kartların sırasını, gösterim süresini, geçişleri, yazı renklerini ve gece parlaklığını ayarlayabilirsiniz.
 
 En fazla 16 deste ve deste başına 500 kart oluşturabilirsiniz. Metin uzunluğu ve boş bellek toplam kapasiteyi etkiler. Önemli kartları yıldızlayın veya zorlandıklarınızı **Hard** olarak işaretleyip **Spaced Repetition** modunda daha sık görün. **Import → Export JSON Backup** ile yedek alın.
 

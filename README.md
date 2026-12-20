@@ -1,16 +1,16 @@
 # MemoFrame
 
-**Turn a Waveshare ESP32-S3-Touch-AMOLED-2.16 into a desk flashcard display.** Put a word on top and its translation underneath, or leave the second line empty for a full-screen reminder. Write cards in your browser, then close Wi-Fi and study offline. All features are free. No account, activation or phone app is required.
+**Keep notes, formulas and quick reminders in sight on your desk.** MemoFrame turns a Waveshare ESP32-S3-Touch-AMOLED-2.16 into a small display that cycles through your cards. Write them in a browser on your phone or computer. The display works offline, with no account, subscription or app required.
 
-[Watch the 28-second walkthrough](https://github.com/BulutSolutions/memoframe/raw/main/docs/memoframe.mp4) · [Türkçe rehber](docs/TR.md) · [Install](#install) · [Sample deck](examples/turkish.txt)
+[Watch the 28-second walkthrough](https://github.com/BulutSolutions/memoframe/raw/main/docs/memoframe.mp4) · [Install](#install) · [Sample cards](examples/sample.txt)
 
 <p align="center">
-  <img src="docs/images/start.png" width="31%" alt="MemoFrame start screen">
-  <img src="docs/images/question.png" width="31%" alt="English and Spanish vocabulary card showing dog and perro">
-  <img src="docs/images/next.png" width="31%" alt="Next card showing cat and gato">
+  <img src="docs/images/reminder.png" width="31%" alt="A full-screen note that reads Take a break">
+  <img src="docs/images/formula.png" width="31%" alt="Ohm’s law with the formula V = I × R">
+  <img src="docs/images/question.png" width="31%" alt="A question about the Red Planet with a tap to reveal prompt">
 </p>
 
-*Emulator captures with a Spanish sample deck. The first boot includes ten short tutorial cards.*
+*Emulator screenshots. A one-line note fills the display. A second line can show a formula or [reveal an answer when you tap](docs/images/answer.png).*
 
 ## Install
 
@@ -34,23 +34,15 @@ pio run -e memoframe -t upload --upload-port PORT
 
 The first build downloads the pinned dependencies. Web Manager is included in the firmware. You do not need to upload a separate filesystem image.
 
-## Make your first deck
+## Add your first card
 
-1. Tap the start screen. Swipe down, open **Web Manager** and turn it on.
-2. Scan the Wi-Fi QR code with your phone. Stay connected even if the hotspot says it has no internet. Open **http://192.168.4.1/** in your browser. If the page takes a moment, wait for Wi-Fi to connect and refresh.
-3. Go to **Cards → Manage Decks** and create a deck called *Everyday Turkish*. Under **Import**, choose that deck and paste the lines below. Select **Import Lines to Deck**.
+1. Tap the start screen, swipe down and switch on **Web Manager**.
+2. Scan the Wi-Fi QR code, stay on the hotspot even if your phone reports no internet, then open **http://192.168.4.1/**.
+3. In **Add**, type a note. Leave the bottom field blank for a full-screen reminder, or add a second line for a formula or answer. Select **Save & Preview on Device**.
 
-```text
-Good morning - Günaydın
-How are you? - Nasılsın?
-Thank you - Teşekkür ederim
-```
+To add several cards, paste the [sample list](examples/sample.txt) into **Import** and select **Import Lines to Deck**. Each line makes one card. Use ` - ` to separate the two parts.
 
-4. In **Settings → Study Behavior**, set **Reveal** to **Tap to Reveal Bottom**. Close Web Manager on the board. Read the English phrase, say the Turkish version, then tap to check.
-
-[Copy the five-card example](examples/turkish.txt). For a single card, use **Add → Save & Preview on Device**. Leave the bottom blank to display one note.
-
-![MemoFrame Web Manager with five English and Turkish cards](docs/images/cards.png)
+![A Web Manager library of reminders, formulas and quick facts](docs/images/cards.png)
 
 ## Use the touchscreen
 
@@ -63,8 +55,10 @@ Thank you - Teşekkür ederim
 | Long press | Open the clock |
 | Hold BOOT for five seconds | Open the system menu |
 
-## Choose what to review
+## Set up your display
 
+- For a rotating list of notes, leave **Reveal** on **Always Show Both Sides**. Reminders appear as the cards cycle. They have no scheduled alerts.
+- For a quick quiz, choose **Settings → Study Behavior → Reveal → Tap to Reveal Bottom**. Tap the screen to check your answer.
 - Study in order, shuffle, focus on starred cards or mark a difficult card **Hard** to see it more often in **Spaced Repetition** mode.
 - Choose a fixed ten seconds per card or let the time follow the amount of text. Use slide, crossfade or instant transitions.
 - Adjust text colors, brightness, night dimming and idle screen timeout. Preview the appearance in your browser.
@@ -72,7 +66,7 @@ Thank you - Teşekkür ederim
 
 <p align="center">
   <img src="docs/images/device-settings.png" width="30%" alt="Device settings with Web Manager switched off">
-  <img src="docs/images/colors.png" width="66%" alt="Web Manager display preview, color controls and study settings">
+  <img src="docs/images/colors.png" width="66%" alt="Web Manager color controls and study settings">
 </p>
 
 *The Settings screen was captured on the board. Browser images use the embedded Web Manager with sample data. [See the mobile card editor](docs/images/add.png).*
@@ -87,6 +81,6 @@ On the same local network, scan the address QR code or enter the URL shown on th
 
 ## Source and license
 
-This repository contains standalone source. For development checks see [the build notes](docs/BUILD.md). The original code and documentation are available under the [MIT License](LICENSE). Fonts, libraries and other components retain their [own licenses](THIRD_PARTY_NOTICES.md).
+This repository contains standalone source. See the [build notes](docs/BUILD.md) and [user guide (TR)](docs/TR.md). The original code and documentation are available under the [MIT License](LICENSE). Fonts, libraries and other components retain their [own licenses](THIRD_PARTY_NOTICES.md).
 
 Another project for the same display is [GeoQuake Lite](https://github.com/BulutSolutions/geoquake-lite).
